@@ -39,7 +39,7 @@
             // 
             // startTestButton
             // 
-            startTestButton.Location = new Point(23, 59);
+            startTestButton.Location = new Point(20, 59);
             startTestButton.Name = "startTestButton";
             startTestButton.Size = new Size(100, 23);
             startTestButton.TabIndex = 0;
@@ -49,7 +49,7 @@
             // 
             // testAmountInput
             // 
-            testAmountInput.Location = new Point(23, 30);
+            testAmountInput.Location = new Point(20, 30);
             testAmountInput.Name = "testAmountInput";
             testAmountInput.Size = new Size(100, 23);
             testAmountInput.TabIndex = 1;
@@ -57,7 +57,7 @@
             // testAmountLabel
             // 
             testAmountLabel.AutoSize = true;
-            testAmountLabel.Location = new Point(27, 12);
+            testAmountLabel.Location = new Point(20, 12);
             testAmountLabel.Name = "testAmountLabel";
             testAmountLabel.Size = new Size(93, 15);
             testAmountLabel.TabIndex = 2;
@@ -65,7 +65,7 @@
             // 
             // progressBar1
             // 
-            progressBar1.Location = new Point(23, 103);
+            progressBar1.Location = new Point(20, 103);
             progressBar1.Name = "progressBar1";
             progressBar1.Size = new Size(100, 21);
             progressBar1.TabIndex = 3;
@@ -83,7 +83,7 @@
             // listBox1
             // 
             listBox1.FormattingEnabled = true;
-            listBox1.Items.AddRange(new object[] { "Users Created:", "Users Failed to Create:", "Valid Passed: ", "Invalid Passed: ", "Fails: " });
+            listBox1.Items.AddRange(new object[] { "Run tests for results." });
             listBox1.Location = new Point(170, 30);
             listBox1.Name = "listBox1";
             listBox1.Size = new Size(249, 94);
@@ -92,11 +92,13 @@
             // unittestError
             // 
             unittestError.AutoSize = true;
-            unittestError.Location = new Point(53, 85);
+            unittestError.ForeColor = Color.Crimson;
+            unittestError.Location = new Point(220, 12);
             unittestError.Name = "unittestError";
-            unittestError.Size = new Size(38, 15);
+            unittestError.Size = new Size(80, 15);
             unittestError.TabIndex = 6;
-            unittestError.Text = "label1";
+            unittestError.Text = "Example Error";
+            unittestError.Visible = false;
             // 
             // Unittester
             // 

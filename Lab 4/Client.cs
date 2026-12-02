@@ -35,6 +35,8 @@ namespace Lab_4
             {
                 //Console.WriteLine("Noticed");
                 AppContext.Current.ShowForm(new Unittester());
+
+                allMovies = manager.requestMovies();
             } else
             {
                 AppContext.Current.ShowForm(new Login());
@@ -70,10 +72,16 @@ namespace Lab_4
         /// </summary>
         /// <param name="filter">What filters to apply</param>
         /// <returns>A list of Movie that are filtered by the User</returns>
-        static public List<Movie> displayMovies(Filter filter)
+        static public List<Movie> displayMovies(Filter? filter)
         {
             //Check if either is null then return an empty list back as nothing is saved yet
-            if (allMovies == null || currentUser == null)
+            if (allMovies == null && currentUser == null)
+            {
+                return new List<Movie>();
+            }
+
+            //Null check for filter
+            if (filter == null)
             {
                 return new List<Movie>();
             }
