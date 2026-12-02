@@ -32,6 +32,21 @@ namespace Lab_4.Objects
         /// <param name="genre">The target genre.</param>
         public Filter(string keyword, string title, string director, string releaseYear, string genre)
         {
+            //Trim inputs
+            try
+            {
+                keyword = keyword.Trim();
+                title = title.Trim();
+                director = director.Trim();
+                releaseYear = releaseYear.Trim();
+                genre = genre.Trim();
+            } catch (NullReferenceException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            
+
+
             //Standardize all inputs for null
             
             //Check if its not just whitespace first, its trimmed before input

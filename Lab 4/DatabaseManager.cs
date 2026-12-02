@@ -74,178 +74,187 @@ namespace Lab_4
         /// however with each user having 10 movies thats 100ms per user meaning 10 users is a whole second. I would love to know if there was a better way around this
         /// but I feel like this is a limitation that I do not know how to go past.
         /// </remarks>
-        public Dictionary<string, string> getUserTrends(DateOnly goalDate)
+        public Dictionary<string, string> getUserTrends(DateOnly goalDate, List<User>? inputUsers)
         {
-            //The table to be returned containg a string value to be used in a listbox
-            Dictionary<string, string> returnTable = new()
+            //the table to be returned containg a string value to be used in a listbox
+            Dictionary<string, string> returntable = new()
             {
-                ["Trending Genre"] = "",
-                ["Trending Movie"] = "",
-                ["Trending Cast Member"] = "",
-                ["Trending Director"] = "",
-                ["Genre + Title"] = "",
-                ["Genre + CastMember"] = "",
-                ["Genre + Director"] = "",
-                ["Title + CastMember"] = "",
-                ["Title + Director"] = "",
-                ["CastMember + Director"] = ""
+                ["trending genre"] = "",
+                ["trending movie"] = "",
+                ["trending cast member"] = "",
+                ["trending director"] = "",
+                ["genre + title"] = "",
+                ["genre + castmember"] = "",
+                ["genre + director"] = "",
+                ["title + castmember"] = "",
+                ["title + director"] = "",
+                ["castmember + director"] = ""
             };
-            //A list of all users from the CSV file
-            List<User> userList = endpointAPI.getUsers();
+            //a list of all users from the csv file
+            List<User> userlist;
 
-            //A dictionary with a list to store duplicates and count them afterwards
-            Dictionary<string, List<string>> trendCount = new()
+            if (inputUsers == null)
             {
-                ["Trending Genre"] = [],
-                ["Trending Movie"] = [],
-                ["Trending Cast Member"] = [],
-                ["Trending Director"] = [],
-                ["Genre + Title"] = [],
-                ["Genre + CastMember"] = [],
-                ["Genre + Director"] = [],
-                ["Title + CastMember"] = [],
-                ["Title + Director"] = [],
-                ["CastMember + Director"] = []
+                userlist = endpointAPI.getUsers();
+            }
+            else
+            {
+                userlist = inputUsers;
+            }
+
+            //a dictionary with a list to store duplicates and count them afterwards
+            Dictionary<string, List<string>> trendcount = new()
+            {
+                ["trending genre"] = [],
+                ["trending movie"] = [],
+                ["trending cast member"] = [],
+                ["trending director"] = [],
+                ["genre + title"] = [],
+                ["genre + castmember"] = [],
+                ["genre + director"] = [],
+                ["title + castmember"] = [],
+                ["title + director"] = [],
+                ["castmember + director"] = []
             };
 
-            //Loop through each user
-            foreach (User user in userList)
+            //loop through each user
+            foreach (User user in userlist)
             {
-                //Get all watched movies
-                string[] watchHistory = user.getWatchedMovies().Split("|");
+                //get all watched movies
+                string[] watchhistory = user.getWatchedMovies().Split("|");
 
-                foreach (string movie in watchHistory)
+                foreach (string movie in watchhistory)
                 {
-                    //Split into id and watch date
-                    string movieID = movie.Split("&")[0];
-                    string watchDate = movie.Split("&")[1];
+                    //split into id and watch date
+                    string movieid = movie.Split("&")[0];
+                    string watchdate = movie.Split("&")[1];
 
-                    Movie? targetMovie = endpointAPI.getMovie(movieID); //Get movie from API as no local copy
-                    DateOnly movieDate; //Create variable for out
+                    Movie? targetmovie = endpointAPI.getMovie(movieid); //get movie from api as no local copy
+                    DateOnly moviedate; //create variable for out
 
-                    //Attempt parse
-                    bool movieDateCheck = DateOnly.TryParseExact(watchDate, "yyyy-MM-dd", out movieDate);
+                    //attempt parse
+                    bool moviedatecheck = DateOnly.TryParseExact(watchdate, "yyyy-mm-dd", out moviedate);
 
-                    //If it fails go to next
-                    if (movieDateCheck == false)
+                    //if it fails go to next
+                    if (moviedatecheck == false)
                     {
                         continue;
                     }
 
-                    //Check if it is not null and is recent enough
-                    if (targetMovie != null && movieDate >= goalDate)
+                    //check if it is not null and is recent enough
+                    if (targetmovie != null && moviedate >= goalDate)
                     {
-                        //Store genres for most trending
-                        string[] listedGenres = targetMovie.listedIn.Split(", ");
+                        //store genres for most trending
+                        string[] listedgenres = targetmovie.listedIn.Split(", ");
 
-                        foreach (string genre in listedGenres)
+                        foreach (string genre in listedgenres)
                         {
-                            //Check for empty genres (dont believe there are but some weird edge cases have occured)
+                            //check for empty genres (dont believe there are but some weird edge cases have occured)
                             if (!genre.Trim().IsWhiteSpace())
                             {
-                                trendCount["Trending Genre"].Add(genre);
+                                trendcount["trending genre"].Add(genre);
                             }
                         }
 
-                        //Store titles for most trending
-                        trendCount["Trending Movie"].Add(targetMovie.title);
+                        //store titles for most trending
+                        trendcount["trending movie"].Add(targetmovie.title);
 
-                        //Store cast for most trending
-                        string[] listedCast = targetMovie.castMembers.Split(", ");
+                        //store cast for most trending
+                        string[] listedcast = targetmovie.castMembers.Split(", ");
 
-                        foreach (string castMember in listedCast)
+                        foreach (string castmember in listedcast)
                         {
-                            //Check for empty cast sets
-                            if (!castMember.Trim().IsWhiteSpace())
+                            //check for empty cast sets
+                            if (!castmember.Trim().IsWhiteSpace())
                             {
-                                trendCount["Trending Cast Member"].Add(castMember);
+                                trendcount["trending cast member"].Add(castmember);
                             }
                         }
 
-                        //Store directors for most trending and check for empty sets
-                        if (!targetMovie.director.Trim().IsWhiteSpace())
+                        //store directors for most trending and check for empty sets
+                        if (!targetmovie.director.Trim().IsWhiteSpace())
                         {
-                            trendCount["Trending Director"].Add(targetMovie.director);
+                            trendcount["trending director"].Add(targetmovie.director);
                         }
 
-                        //Loops 6 times to get all needed trend data
-                        //A -> B
-                        //A -> C
-                        //A -> D
-                        //B -> C
-                        //B -> D
-                        //C -> D
+                        //loops 6 times to get all needed trend data
+                        //a -> b
+                        //a -> c
+                        //a -> d
+                        //b -> c
+                        //b -> d
+                        //c -> d
                         for (int i = 0; i < 3; i++)
                         {
-                            //Get value using GetProperty() so that a string can be inputted and trendProperties to prevent hard coding
-                            string firstValue = (string)targetMovie.GetType().GetProperty(trendProperties[i]).GetValue(targetMovie, null);
+                            //get value using getproperty() so that a string can be inputted and trendproperties to prevent hard coding
+                            string firstvalue = (string)targetmovie.GetType().GetProperty(trendProperties[i]).GetValue(targetmovie, null);
 
-                            //Offset prevents hitting the same field for both
+                            //offset prevents hitting the same field for both
                             for (int j = i + 1; j < 4; j++)
                             {
-                                //Get second value with the same way
-                                string secondValue = (string)targetMovie.GetType().GetProperty(trendProperties[j]).GetValue(targetMovie, null);
+                                //get second value with the same way
+                                string secondvalue = (string)targetmovie.GetType().GetProperty(trendProperties[j]).GetValue(targetmovie, null);
 
-                                //Check for empty values beforehand
-                                if (firstValue.Trim().IsWhiteSpace() || secondValue.Trim().IsWhiteSpace())
+                                //check for empty values beforehand
+                                if (firstvalue.Trim().IsWhiteSpace() || secondvalue.Trim().IsWhiteSpace())
                                 {
                                     continue;
                                 }
 
-                                //Checks for cast members and genres as they have multiple values
+                                //checks for cast members and genres as they have multiple values
 
-                                //firstValue is a set and secondValue is not a set
-                                if (firstValue.Split(", ").Length > 1 && secondValue.Split(", ").Length <= 1)
+                                //firstvalue is a set and secondvalue is not a set
+                                if (firstvalue.Split(", ").Length > 1 && secondvalue.Split(", ").Length <= 1)
                                 {
-                                    string[] splitFirst = firstValue.Split(", ");
+                                    string[] splitfirst = firstvalue.Split(", ");
 
-                                    foreach (string splitFirstValue in splitFirst)
+                                    foreach (string splitfirstvalue in splitfirst)
                                     {
-                                        //Append all first values to secondValue
-                                        trendCount[trendFields[i] + " + " + trendFields[j]].Add(splitFirstValue + " & " + secondValue);
+                                        //append all first values to secondvalue
+                                        trendcount[trendFields[i] + " + " + trendFields[j]].Add(splitfirstvalue + " & " + secondvalue);
                                     }
 
-                                    //Continue to prevent wasted processing
+                                    //continue to prevent wasted processing
                                     continue;
                                 }
 
-                                //firstValue is not a set and secondValue is a set
-                                if (firstValue.Split(", ").Length <= 1 && secondValue.Split(", ").Length > 1)
+                                //firstvalue is not a set and secondvalue is a set
+                                if (firstvalue.Split(", ").Length <= 1 && secondvalue.Split(", ").Length > 1)
                                 {
-                                    string[] splitSecond = secondValue.Split(", ");
+                                    string[] splitsecond = secondvalue.Split(", ");
 
-                                    foreach (string splitSecondValue in splitSecond)
+                                    foreach (string splitsecondvalue in splitsecond)
                                     {
-                                        //Append all second values to firstValue
-                                        trendCount[trendFields[i] + " + " + trendFields[j]].Add(firstValue + " & " + splitSecondValue);
+                                        //append all second values to firstvalue
+                                        trendcount[trendFields[i] + " + " + trendFields[j]].Add(firstvalue + " & " + splitsecondvalue);
                                     }
 
                                     continue;
                                 }
 
-                                //Both values are a set
-                                if (firstValue.Split(", ").Length > 1 && secondValue.Split(", ").Length > 1)
+                                //both values are a set
+                                if (firstvalue.Split(", ").Length > 1 && secondvalue.Split(", ").Length > 1)
                                 {
-                                    string[] splitFirst = firstValue.Split(", ");
-                                    string[] splitSecond = secondValue.Split(", ");
+                                    string[] splitfirst = firstvalue.Split(", ");
+                                    string[] splitsecond = secondvalue.Split(", ");
 
-                                    foreach (string splitFirstValue in splitFirst)
+                                    foreach (string splitfirstvalue in splitfirst)
                                     {
-                                        foreach (string splitSecondValue in splitSecond)
+                                        foreach (string splitsecondvalue in splitsecond)
                                         {
-                                            //Append to each other to cover all possible combinations
-                                            trendCount[trendFields[i] + " + " + trendFields[j]].Add(splitFirstValue + " & " + splitSecondValue);
+                                            //append to each other to cover all possible combinations
+                                            trendcount[trendFields[i] + " + " + trendFields[j]].Add(splitfirstvalue + " & " + splitsecondvalue);
                                         }
                                     }
 
                                     continue;
                                 }
 
-                                //Neither values are a set
-                                if (firstValue.Split(", ").Length <= 1 && secondValue.Split(", ").Length <= 1)
+                                //neither values are a set
+                                if (firstvalue.Split(", ").Length <= 1 && secondvalue.Split(", ").Length <= 1)
                                 {
-                                    //Append base values
-                                    trendCount[trendFields[i] + " + " + trendFields[j]].Add(firstValue + " & " + secondValue);
+                                    //append base values
+                                    trendcount[trendFields[i] + " + " + trendFields[j]].Add(firstvalue + " & " + secondvalue);
                                 }
                             }
                         }
@@ -253,19 +262,19 @@ namespace Lab_4
                 }
             }
 
-            //Loop through dictionary with KeyValuePair to duplicate it and to get most trending data
-            foreach(KeyValuePair<string, List<string>> entry in trendCount)
+            //loop through dictionary with keyvaluepair to duplicate it and to get most trending data
+            foreach (KeyValuePair<string, List<string>> entry in trendcount)
             {
-                returnTable[entry.Key] = entry.Value.GroupBy(x => x) //Groups values into one
-                          .OrderByDescending(x => x.Count()).Select(x => x.Key).FirstOrDefault(); //Orders by count, then select based off the key name then return first which returns the top result
+                returntable[entry.Key] = entry.Value.GroupBy(x => x) //groups values into one
+                          .OrderByDescending(x => x.Count()).Select(x => x.Key).FirstOrDefault(); //orders by count, then select based off the key name then return first which returns the top result
             }
 
-            //After assignment the table is filled
-            return returnTable;
+            //after assignment the table is filled
+            return returntable;
         }
 
         /// <summary>
-        /// 
+        /// Creates dummy users and adds it to the csv file
         /// </summary>
         /// <param name="userAmountNum">The amount of users to create</param>
         /// <param name="movieAmountNum">The amount of movies for each</param>
@@ -273,6 +282,11 @@ namespace Lab_4
         /// <returns></returns>
         public bool createDummies(int userAmountNum, int movieAmountNum, int oldestYearNum)
         {
+            if (userAmountNum <= 0 || movieAmountNum <= 0 || oldestYearNum < 0 || oldestYearNum > DateTime.Now.Year * 12)
+            {
+                return false;
+            }
+
             //Get a copy of all Movie
             List<Movie> movieList = requestMovies();
 
@@ -332,6 +346,72 @@ namespace Lab_4
 
             //Else return true
             return true;
+        }
+
+        public List<User> createDummieAndReturn(int userAmountNum, int movieAmountNum, int oldestYearNum)
+        {
+            List<User> returnList = new List<User>();
+
+            if (userAmountNum <= 0 || movieAmountNum <= 0 || oldestYearNum < 0 || oldestYearNum > DateTime.Now.Year * 12)
+            {
+                //Return empty to show that it failed validation
+                return returnList;
+            }
+
+            //Get a copy of all Movie
+            List<Movie> movieList = requestMovies();
+
+            //Get the min by subtracting the current by the month to get a past date
+            DateOnly dayNumberMin = DateOnly.FromDateTime(DateTime.Now).AddMonths(-(oldestYearNum));
+            DateOnly dayNumberMax = DateOnly.FromDateTime(DateTime.Now);
+
+            //Loop through specified amount
+            for (int i = 0; i < userAmountNum; i++)
+            {
+                //StringBuilder as appending will be faster
+                StringBuilder sb = new StringBuilder();
+
+                //Get random movielist
+                List<Movie> chosenMovies = movieList.Distinct().OrderBy(_ => Random.Shared.Next()).Take(movieAmountNum).ToList();
+
+                //Loop through each movie
+                foreach (Movie movie in chosenMovies)
+                {
+                    //Check if the min date is lower than the movie, cant see a movie thats not out
+                    if (movie.getDate() != null && movie.getDate() > dayNumberMin)
+                    {
+                        //This is showing an warning but even when I used movie != null, it still appeared making me think it something else
+                        DateOnly dateCheck = (DateOnly)movie.getDate();
+
+                        //Get a random day number betweene the min and max
+                        DateOnly selectedDate = DateOnly.FromDayNumber(Random.Shared.Next(dateCheck.DayNumber, dayNumberMax.DayNumber + 1));
+
+                        //Convert it into the standard string format "s1&2026-11-20"
+                        sb.Append(movie.movieID + "&" + selectedDate.ToString("yyyy-MM-dd"));
+                    }
+                    else
+                    {
+                        //If its not lower then proceed as normal
+                        DateOnly selectedDate = DateOnly.FromDayNumber(Random.Shared.Next(dayNumberMin.DayNumber, dayNumberMax.DayNumber + 1));
+                        sb.Append(movie.movieID + "&" + selectedDate.ToString("yyyy-MM-dd"));
+                    }
+
+                    //Append divider at end
+                    sb.Append('|');
+                }
+
+                //Remove last divider to clean up
+                sb.Remove(sb.Length - 1, 1);
+
+                //Check if the user is created succesfully using a Guid to drastiaclly reduce chance of duplicates
+                User newUser = new User(i, Guid.NewGuid().ToString(), Guid.NewGuid().ToString(), DateOnly.FromDateTime(DateTime.Now), sb.ToString(), false);
+
+                //Add to return list
+                returnList.Add(newUser);
+            }
+
+            //Return list
+            return returnList;
         }
     }
 }

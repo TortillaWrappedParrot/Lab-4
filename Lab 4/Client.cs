@@ -1,5 +1,6 @@
 using Lab_4.Forms;
 using Lab_4.Objects;
+using System.Diagnostics.Eventing.Reader;
 using System.Runtime.CompilerServices;
 
 namespace Lab_4
@@ -32,7 +33,10 @@ namespace Lab_4
             Console.WriteLine(args);
             if (args.Contains("--unittest"))
             {
+                //Console.WriteLine("Noticed");
                 AppContext.Current.ShowForm(new Unittester());
+
+                allMovies = manager.requestMovies();
             } else
             {
                 AppContext.Current.ShowForm(new Login());
@@ -68,10 +72,16 @@ namespace Lab_4
         /// </summary>
         /// <param name="filter">What filters to apply</param>
         /// <returns>A list of Movie that are filtered by the User</returns>
-        static public List<Movie> displayMovies(Filter filter)
+        static public List<Movie> displayMovies(Filter? filter)
         {
             //Check if either is null then return an empty list back as nothing is saved yet
-            if (allMovies == null || currentUser == null)
+            if (allMovies == null && currentUser == null)
+            {
+                return new List<Movie>();
+            }
+
+            //Null check for filter
+            if (filter == null)
             {
                 return new List<Movie>();
             }
@@ -122,7 +132,7 @@ namespace Lab_4
         /// this returns a good range of recomendations roughly around 50.
         /// </summary>
         /// <returns>Curated Movie list</returns>
-        static public List<Movie> getRecomendations()
+        static public List<Movie> getRecomendations(User? user)
         {
             //Create return list
             List<Movie> returnMovies = new List<Movie>();
@@ -135,10 +145,10 @@ namespace Lab_4
             };
 
             //Check if all movies are here and user is logged in
-            if (currentUser != null && allMovies != null)
+            if (user != null && allMovies != null)
             {
                 //Split watched movie to get each movie
-                string[] movieSets = currentUser.getWatchedMovies().Split("|");
+                string[] movieSets = user.getWatchedMovies().Split("|");
 
                 //If a User has no movies return an empty list
                 if (movieSets.Count() <= 0 || movieSets[0].IsWhiteSpace())
@@ -180,7 +190,7 @@ namespace Lab_4
                             countDictonary["CastMember"].Add(castMember);
                         }
                     }
-                }
+                } 
 
                 //Another linq query to sort out the dictionary, first its grouped together into a single group
                 List<string> mostPopularGenre = countDictonary["Genre"].GroupBy(x => x)

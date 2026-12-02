@@ -39,8 +39,7 @@ namespace Lab_4
             }
             else
             {
-                this.Close();
-                new Login().Show();
+                Client.logout();
             }
         }
 
@@ -60,7 +59,7 @@ namespace Lab_4
 
         private void SearchButton_Click(object sender, EventArgs e)
         {
-            Filter newFilter = new Filter(keywordFilter.Text.Trim(), titleFilter.Text.Trim(), directorFilter.Text.Trim(), releaseYearFilter.Text.Trim(), genreFilter.Text.Trim());
+            Filter newFilter = new Filter(keywordFilter.Text, titleFilter.Text, directorFilter.Text, releaseYearFilter.Text, genreFilter.Text);
 
             updateMovieDisplay(newFilter);
         }
@@ -92,7 +91,7 @@ namespace Lab_4
 
         private void getRecomendedFilter_Click(object sender, EventArgs e)
         {
-            List<Movie> movies = Client.getRecomendations();
+            List<Movie> movies = Client.getRecomendations(Client.getCurrentUser());
 
             updateMovieDisplay(movies);
         }
