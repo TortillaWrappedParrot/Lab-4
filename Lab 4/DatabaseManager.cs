@@ -74,7 +74,7 @@ namespace Lab_4
         /// however with each user having 10 movies thats 100ms per user meaning 10 users is a whole second. I would love to know if there was a better way around this
         /// but I feel like this is a limitation that I do not know how to go past.
         /// </remarks>
-        public Dictionary<string, string> getUserTrends(DateOnly goalDate)
+        public Dictionary<string, string> getUserTrends(DateOnly goalDate, List<User>? inputUsers)
         {
             //The table to be returned containg a string value to be used in a listbox
             Dictionary<string, string> returnTable = new()
@@ -91,7 +91,15 @@ namespace Lab_4
                 ["CastMember + Director"] = ""
             };
             //A list of all users from the CSV file
-            List<User> userList = endpointAPI.getUsers();
+            List<User> userList;
+
+            if (inputUsers == null)
+            {
+                userList = endpointAPI.getUsers();
+            } else
+            {
+                userList = inputUsers;
+            }
 
             //A dictionary with a list to store duplicates and count them afterwards
             Dictionary<string, List<string>> trendCount = new()
@@ -265,7 +273,7 @@ namespace Lab_4
         }
 
         /// <summary>
-        /// 
+        /// Creates dummy users and adds it to the csv file
         /// </summary>
         /// <param name="userAmountNum">The amount of users to create</param>
         /// <param name="movieAmountNum">The amount of movies for each</param>
@@ -273,6 +281,11 @@ namespace Lab_4
         /// <returns></returns>
         public bool createDummies(int userAmountNum, int movieAmountNum, int oldestYearNum)
         {
+            if (userAmountNum <= 0 || movieAmountNum <= 0 || oldestYearNum < 0 || oldestYearNum > DateTime.Now.Year * 12)
+            {
+                return false;
+            }
+
             //Get a copy of all Movie
             List<Movie> movieList = requestMovies();
 
@@ -332,6 +345,73 @@ namespace Lab_4
 
             //Else return true
             return true;
+        }
+    }
+
+    public List<User> createDummieAndReturn(int userAmountNum, int movieAmountNum, int oldestYearNum)
+        {
+            List<User> returnList = new List<User>();
+
+            if (userAmountNum <= 0 || movieAmountNum <= 0 || oldestYearNum < 0 || oldestYearNum > DateTime.Now.Year * 12)
+            {
+                //Return empty to show that it failed validation
+                return returnList;
+            }
+
+            //Get a copy of all Movie
+            List<Movie> movieList = requestMovies();
+
+            //Get the min by subtracting the current by the month to get a past date
+            DateOnly dayNumberMin = DateOnly.FromDateTime(DateTime.Now).AddMonths(-(oldestYearNum));
+            DateOnly dayNumberMax = DateOnly.FromDateTime(DateTime.Now);
+
+            //Loop through specified amount
+            for (int i = 0; i < userAmountNum; i++)
+            {
+                //StringBuilder as appending will be faster
+                StringBuilder sb = new StringBuilder();
+
+                //Get random movielist
+                List<Movie> chosenMovies = movieList.Distinct().OrderBy(_ => Random.Shared.Next()).Take(movieAmountNum).ToList();
+
+                //Loop through each movie
+                foreach (Movie movie in chosenMovies)
+                {
+                    //Check if the min date is lower than the movie, cant see a movie thats not out
+                    if (movie.getDate() != null && movie.getDate() > dayNumberMin)
+                    {
+                        //This is showing an warning but even when I used movie != null, it still appeared making me think it something else
+                        DateOnly dateCheck = (DateOnly)movie.getDate();
+
+                        //Get a random day number betweene the min and max
+                        DateOnly selectedDate = DateOnly.FromDayNumber(Random.Shared.Next(dateCheck.DayNumber, dayNumberMax.DayNumber + 1));
+
+                        //Convert it into the standard string format "s1&2026-11-20"
+                        sb.Append(movie.movieID + "&" + selectedDate.ToString("yyyy-MM-dd"));
+                    }
+                    else
+                    {
+                        //If its not lower then proceed as normal
+                        DateOnly selectedDate = DateOnly.FromDayNumber(Random.Shared.Next(dayNumberMin.DayNumber, dayNumberMax.DayNumber + 1));
+                        sb.Append(movie.movieID + "&" + selectedDate.ToString("yyyy-MM-dd"));
+                    }
+
+                    //Append divider at end
+                    sb.Append('|');
+                }
+
+                //Remove last divider to clean up
+                sb.Remove(sb.Length - 1, 1);
+
+                //Check if the user is created succesfully using a Guid to drastiaclly reduce chance of duplicates
+                User newUser = new User(i, Guid.NewGuid().ToString(), Guid.NewGuid().ToString(), DateOnly.FromDateTime(DateTime.Now), sb.ToString(), false);
+
+                //Add to return list
+                returnList.Add(newUser);
+            }
+
+            //Return list
+            return returnList;
         }
     }
 }

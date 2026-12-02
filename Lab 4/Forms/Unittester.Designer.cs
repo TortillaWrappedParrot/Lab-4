@@ -28,32 +28,102 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
+            startTestButton = new Button();
+            testAmountInput = new TextBox();
+            testAmountLabel = new Label();
+            progressBar1 = new ProgressBar();
+            resultsLabel = new Label();
+            listBox1 = new ListBox();
+            unittestError = new Label();
             SuspendLayout();
             // 
-            // button1
+            // startTestButton
             // 
-            button1.Location = new Point(12, 150);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            startTestButton.Location = new Point(23, 59);
+            startTestButton.Name = "startTestButton";
+            startTestButton.Size = new Size(100, 23);
+            startTestButton.TabIndex = 0;
+            startTestButton.Text = "Start Test";
+            startTestButton.UseVisualStyleBackColor = true;
+            startTestButton.Click += button1_Click;
+            // 
+            // testAmountInput
+            // 
+            testAmountInput.Location = new Point(23, 30);
+            testAmountInput.Name = "testAmountInput";
+            testAmountInput.Size = new Size(100, 23);
+            testAmountInput.TabIndex = 1;
+            // 
+            // testAmountLabel
+            // 
+            testAmountLabel.AutoSize = true;
+            testAmountLabel.Location = new Point(27, 12);
+            testAmountLabel.Name = "testAmountLabel";
+            testAmountLabel.Size = new Size(93, 15);
+            testAmountLabel.TabIndex = 2;
+            testAmountLabel.Text = "Amount of Tests";
+            // 
+            // progressBar1
+            // 
+            progressBar1.Location = new Point(23, 103);
+            progressBar1.Name = "progressBar1";
+            progressBar1.Size = new Size(100, 21);
+            progressBar1.TabIndex = 3;
+            progressBar1.Visible = false;
+            // 
+            // resultsLabel
+            // 
+            resultsLabel.AutoSize = true;
+            resultsLabel.Location = new Point(170, 12);
+            resultsLabel.Name = "resultsLabel";
+            resultsLabel.Size = new Size(44, 15);
+            resultsLabel.TabIndex = 4;
+            resultsLabel.Text = "Results";
+            // 
+            // listBox1
+            // 
+            listBox1.FormattingEnabled = true;
+            listBox1.Items.AddRange(new object[] { "Users Created:", "Users Failed to Create:", "Valid Passed: ", "Invalid Passed: ", "Fails: " });
+            listBox1.Location = new Point(170, 30);
+            listBox1.Name = "listBox1";
+            listBox1.Size = new Size(249, 94);
+            listBox1.TabIndex = 5;
+            // 
+            // unittestError
+            // 
+            unittestError.AutoSize = true;
+            unittestError.Location = new Point(53, 85);
+            unittestError.Name = "unittestError";
+            unittestError.Size = new Size(38, 15);
+            unittestError.TabIndex = 6;
+            unittestError.Text = "label1";
             // 
             // Unittester
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(button1);
+            ClientSize = new Size(449, 140);
+            Controls.Add(unittestError);
+            Controls.Add(listBox1);
+            Controls.Add(resultsLabel);
+            Controls.Add(progressBar1);
+            Controls.Add(testAmountLabel);
+            Controls.Add(testAmountInput);
+            Controls.Add(startTestButton);
             Name = "Unittester";
             Text = "Unittester";
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
-        private Button button1;
+        private Button startTestButton;
+        private TextBox testAmountInput;
+        private Label testAmountLabel;
+        private ProgressBar progressBar1;
+        private Label resultsLabel;
+        private ListBox listBox1;
+        private Label unittestError;
     }
 }

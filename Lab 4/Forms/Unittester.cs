@@ -15,9 +15,11 @@ namespace Lab_4.Forms
             InitializeComponent();
         }
 
+        private DatabaseManager databaseManager = new DatabaseManager();
+
         private void button1_Click(object sender, EventArgs e)
         {
-
+            try ()
         }
     }
 }

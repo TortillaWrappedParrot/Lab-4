@@ -72,7 +72,7 @@ namespace Lab_4.Forms
                 {
                     DateOnly lowestDate = DateOnly.FromDateTime(DateTime.Now.AddMonths(-(monthAmount)));
 
-                    Dictionary<string, string> trendData = databaseManager.getUserTrends(lowestDate);
+                    Dictionary<string, string> trendData = databaseManager.getUserTrends(lowestDate, null);
 
                     trendShowcase.DataSource = trendData.Select(v => $"{v.Key}: {v.Value}").ToList();
                 } else
