@@ -21,7 +21,7 @@ namespace Lab_4
         ///  The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
             ApplicationConfiguration.Initialize();
 
@@ -29,7 +29,15 @@ namespace Lab_4
             Application.SetCompatibleTextRenderingDefault(false);
 
             //Starts the custom AppContext
-            AppContext.Current.ShowForm(new Login());
+            Console.WriteLine(args);
+            if (args.Contains("--unittest"))
+            {
+                AppContext.Current.ShowForm(new Unittester());
+            } else
+            {
+                AppContext.Current.ShowForm(new Login());
+            }
+
             Application.Run(AppContext.Current);
         }
 
