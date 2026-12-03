@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Design.Serialization;
 using System.Data;
 using System.Diagnostics;
 using System.Drawing;
@@ -32,6 +33,12 @@ namespace Lab_4.Forms
         private List<User>? dataset;
         /// <value>Property <c>databaseManager</c> represents the local storage of movies to prevent requesting multiple times</value>
         private List<Movie>? movies;
+
+        //Test Fields
+        /// <value>Property <c>databaseManager</c> represents the username that should be validated against</value>
+        string targetLoginUser = "basicUser";
+        /// <value>Property <c>databaseManager</c> represents the password of the account to determine success</value>
+        string targetLoginPassword = "password1";
 
 
         /// <summary>
@@ -124,7 +131,7 @@ namespace Lab_4.Forms
                 progress.Report(i);
 
                 //Main test cases (0-1) are valid and (2-3) are invalid
-                switch (Random.Shared.Next(0, 4))
+                switch (Random.Shared.Next(0, 5))
                 {
                     //Valid cases
 
@@ -256,6 +263,7 @@ namespace Lab_4.Forms
                         {
                             //Contradicting query
                             case 0:
+                                //This also tests an exception as the its not a date that can be parsed
                                 invalidQuery = new Filter(invalidSelection2.title, invalidSelection1.listedIn, "", invalidSelection2.director, "");
                                 break;
 
@@ -318,6 +326,34 @@ namespace Lab_4.Forms
                         else
                         {
                             failed++;
+                        }
+
+                        break;
+
+                    //Login test
+                    case 4:
+                        //Generate a password with a random ending
+                        string inputPassword = "password" + Random.Shared.Next(0, 9);
+
+                        //Attempt login
+                        User? loggedUser = databaseManager.serverLogin(targetLoginUser, inputPassword);
+
+                        //If its not logged in but correct password its a fail
+                        if (loggedUser == null && inputPassword == targetLoginPassword)
+                        {
+                            failed++;
+                        //If its logs in and the password matches then it passes
+                        } else if (loggedUser != null && loggedUser.requestPassword() == targetLoginPassword)
+                        {
+                            validPassed++;
+                        //If its logged in and the password doesnt match its a fail
+                        } else if (loggedUser != null && loggedUser.requestPassword() != targetLoginPassword)
+                        {
+                            failed++;
+                        //If nothing else matches then its a pass but invalid
+                        } else
+                        {
+                            invalidPassed++;
                         }
 
                         break;
