@@ -35,13 +35,16 @@
             label2 = new Label();
             loginError = new Label();
             label1 = new Label();
+            panel1 = new Panel();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // LoginButton
             // 
-            LoginButton.Location = new Point(281, 231);
+            LoginButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            LoginButton.Location = new Point(0, 126);
             LoginButton.Name = "LoginButton";
-            LoginButton.Size = new Size(249, 23);
+            LoginButton.Size = new Size(373, 45);
             LoginButton.TabIndex = 0;
             LoginButton.Text = "Login";
             LoginButton.UseVisualStyleBackColor = true;
@@ -49,17 +52,19 @@
             // 
             // usernameText
             // 
-            usernameText.Location = new Point(281, 124);
+            usernameText.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            usernameText.Location = new Point(0, 18);
             usernameText.MaxLength = 50;
             usernameText.Name = "usernameText";
             usernameText.PlaceholderText = "Enter Username";
-            usernameText.Size = new Size(249, 23);
+            usernameText.Size = new Size(373, 23);
             usernameText.TabIndex = 2;
             // 
             // UsernameLabel
             // 
             UsernameLabel.AutoSize = true;
-            UsernameLabel.Location = new Point(281, 106);
+            UsernameLabel.Dock = DockStyle.Fill;
+            UsernameLabel.Location = new Point(0, 0);
             UsernameLabel.Name = "UsernameLabel";
             UsernameLabel.Size = new Size(60, 15);
             UsernameLabel.TabIndex = 1;
@@ -67,18 +72,20 @@
             // 
             // passwordText
             // 
-            passwordText.Location = new Point(281, 173);
+            passwordText.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            passwordText.Location = new Point(0, 62);
             passwordText.MaxLength = 50;
             passwordText.Name = "passwordText";
             passwordText.PasswordChar = '*';
             passwordText.PlaceholderText = "Enter Password";
-            passwordText.Size = new Size(249, 23);
+            passwordText.Size = new Size(373, 23);
             passwordText.TabIndex = 4;
             // 
             // label2
             // 
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label2.AutoSize = true;
-            label2.Location = new Point(281, 155);
+            label2.Location = new Point(0, 44);
             label2.Name = "label2";
             label2.Size = new Size(57, 15);
             label2.TabIndex = 3;
@@ -86,9 +93,10 @@
             // 
             // loginError
             // 
+            loginError.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             loginError.AutoSize = true;
             loginError.ForeColor = Color.Crimson;
-            loginError.Location = new Point(284, 213);
+            loginError.Location = new Point(0, 99);
             loginError.Name = "loginError";
             loginError.Size = new Size(73, 15);
             loginError.TabIndex = 5;
@@ -103,20 +111,32 @@
             label1.Size = new Size(0, 15);
             label1.TabIndex = 7;
             // 
+            // panel1
+            // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            panel1.Controls.Add(UsernameLabel);
+            panel1.Controls.Add(LoginButton);
+            panel1.Controls.Add(loginError);
+            panel1.Controls.Add(usernameText);
+            panel1.Controls.Add(passwordText);
+            panel1.Controls.Add(label2);
+            panel1.Location = new Point(41, 33);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(378, 184);
+            panel1.TabIndex = 8;
+            // 
             // Login
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(830, 450);
+            ClientSize = new Size(484, 262);
             Controls.Add(label1);
-            Controls.Add(loginError);
-            Controls.Add(passwordText);
-            Controls.Add(label2);
-            Controls.Add(usernameText);
-            Controls.Add(UsernameLabel);
-            Controls.Add(LoginButton);
+            Controls.Add(panel1);
+            MinimumSize = new Size(500, 300);
             Name = "Login";
             Text = "CineTrend";
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -130,5 +150,6 @@
         private Label label2;
         private Label loginError;
         private Label label1;
+        private Panel panel1;
     }
 }
