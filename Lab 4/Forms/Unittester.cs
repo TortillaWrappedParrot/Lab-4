@@ -41,6 +41,11 @@ namespace Lab_4.Forms
         /// <param name="e"></param>
         private async void button1_Click(object sender, EventArgs e)
         {
+            if (movies == null)
+            {
+                movies = databaseManager.requestMovies();
+            }
+
             //Storage variable
             int result;
 
@@ -58,7 +63,7 @@ namespace Lab_4.Forms
                 dataset = databaseManager.createDummieAndReturn(amount, bookAmount, 12);
                 
                 //Check count as no users would be non-helpful for testing
-                if (dataset.Count <= 0)
+                if (dataset.Count <= 0 || dataset == null || movies == null)
                 {
                     unittestError.Visible = true;
                     unittestError.ForeColor = Color.Crimson;
@@ -111,6 +116,7 @@ namespace Lab_4.Forms
             int validPassed = 0;
             int invalidPassed = 0;
             int failed = 0;
+
 
             for (int i = 0; i < amount; i++)
             {

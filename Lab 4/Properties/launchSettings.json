@@ -1,8 +1,7 @@
 {
   "profiles": {
     "Lab 4": {
-      "commandName": "Project",
-      "commandLineArgs": "--unittest"
+      "commandName": "Project"
     }
   }
 }
