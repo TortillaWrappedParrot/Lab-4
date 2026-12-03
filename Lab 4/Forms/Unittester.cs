@@ -15,6 +15,9 @@ namespace Lab_4.Forms
     /// </summary>
     public partial class Unittester : Form
     {
+        /// <summary>
+        /// Form constructor
+        /// </summary>
         public Unittester()
         {
             InitializeComponent();
@@ -26,9 +29,9 @@ namespace Lab_4.Forms
         /// <value>Property <c>databaseManager</c> represents the connection to the DatabaseManager functions</value>
         private DatabaseManager databaseManager = new DatabaseManager();
         /// <value>Property <c>dataset</c> represents the currently active set of users</value>
-        private List<User> dataset;
+        private List<User>? dataset;
         /// <value>Property <c>databaseManager</c> represents the local storage of movies to prevent requesting multiple times</value>
-        private List<Movie> movies;
+        private List<Movie>? movies;
 
 
         /// <summary>
@@ -81,7 +84,7 @@ namespace Lab_4.Forms
                     List<string> values = await Task.Run(() => runTests(result, progress));
 
                     //Insert at start to create a full list
-                    values.Insert(0, $"Users Failed: {amount - dataset.Count}");
+                    values.Insert(0, $"Users Unable to be Created: {amount - dataset.Count}");
                     values.Insert(0, $"Users Created: {dataset.Count}");
 
                     //Update datasource
@@ -317,9 +320,9 @@ namespace Lab_4.Forms
 
             //Return string list to allow assigning data source to listbox
             List<string> returnList = [
-                $"Valid Passed: {validPassed}",
-                $"Invalid Passed: {invalidPassed}",
-                $"Failed: {failed}",
+                $"Valid Passed: {validPassed}, %{(double)validPassed / amount * 100:F2}",
+                $"Invalid Passed: {invalidPassed}, %{(double)invalidPassed / amount * 100:F2}",
+                $"Failed: {failed}, %{(double)failed / amount * 100:F2}",
                 ];
 
             return returnList;
