@@ -74,8 +74,14 @@ namespace Lab_4
         /// <returns>A list of Movie that are filtered by the User</returns>
         static public List<Movie> displayMovies(Filter? filter)
         {
-            //Check if either is null then return an empty list back as nothing is saved yet
+            //Check if both are null as that means it hasnt logged in yet
             if (allMovies == null && currentUser == null)
+            {
+                return new List<Movie>();
+            }
+
+            //Unittester requires this to not be null
+            if (allMovies == null)
             {
                 return new List<Movie>();
             }
@@ -160,10 +166,22 @@ namespace Lab_4
                 foreach (string movieSet in movieSets)
                 {
                     //Returns the movie ID
-                    string movie = movieSet.Split("&")[0];
+                    string[] movieParts = movieSet.Split("&");
+
+                    //Skip malformed lines
+                    if (movieParts.Length != 2)
+                    {
+                        continue;
+                    }
 
                     //Use linq query on local copy to get Movie object
-                    Movie targetMovie = allMovies.Where(m => m.movieID == movie).FirstOrDefault();
+                    Movie? targetMovie = allMovies.Where(m => m.movieID == movieParts[0]).FirstOrDefault();
+
+                    //If the movie is null then ignore it
+                    if (targetMovie == null)
+                    {
+                        continue;
+                    }
 
                     //Count the genre and cast members then return highly rated ones of each
 

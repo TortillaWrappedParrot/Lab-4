@@ -407,7 +407,10 @@ namespace Lab_4
                 User newUser = new User(i, Guid.NewGuid().ToString(), Guid.NewGuid().ToString(), DateOnly.FromDateTime(DateTime.Now), sb.ToString(), false);
 
                 //Add to return list
-                returnList.Add(newUser);
+                if (newUser != null)
+                {
+                    returnList.Add(newUser);
+                }
             }
 
             //Return list
