@@ -139,10 +139,10 @@ namespace Lab_4
                     //Split functions have split options to trim everything before hand (this is something I didn't know the first time)
                     string[] genres = targetMovie.listedIn.Split(", ", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
                     string[] cast = targetMovie.castMembers.Split(", ", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                    string[] directors = targetMovie.director.Split(", ", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
                     //Director can be null so check and return an empty array as it will error due to out of bounds later if not
                     string[] titles = string.IsNullOrWhiteSpace(targetMovie.title) ? [] : [targetMovie.title.Trim()];
-                    string[] directors = string.IsNullOrWhiteSpace(targetMovie.director) ? [] : [targetMovie.director.Trim()];
 
                     // Count single trends and increment their key
                     foreach (string genre in genres)
