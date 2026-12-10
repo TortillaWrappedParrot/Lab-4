@@ -84,7 +84,7 @@ namespace Lab_4.Forms
             catch (Exception ex) 
             { 
                 adminError.Visible = true;
-                adminError.Text = "Invalid month amount";
+                adminError.Text = "Invalid movie read";
             }
         }
     }
